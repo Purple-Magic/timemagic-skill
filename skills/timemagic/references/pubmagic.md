@@ -45,11 +45,29 @@ Use it when the user asks to upload/publish/schedule a video to YouTube Shorts t
    - Blockers (same as the web UI): unanswered kids/synthetic declarations, no connected account, a `scheduled_at` in the past, an invalid video.
 5. **Follow it** - `GET /api/pubmagic/publications/:id` (or `GET /api/pubmagic/publications?status=`). Poll sparingly (rate limit); statuses move on their own.
 
+   For a **batch**, do not poll every publication: list once with `GET /api/pubmagic/publications?status=queued` (and `uploaded`, `failed`), or spot-check one or two ids. The list is capped at 50 rows, newest first. One request per 12 seconds is the ceiling, and nothing needs to be re-sent while you wait.
+
 ## Statuses
 
 `draft` -> `queued` -> `uploading` -> `uploaded` -> `processing` -> `published` or `scheduled`; exits are `failed` and `requires_attention`. `uploaded` means YouTube accepted the bytes, **not** that the video is live: a background job checks YouTube about every 5 minutes, so `published` can take several minutes. Treat the video as published only when the status is `published` (or `scheduled` for a future `scheduled_at`), and give the user `shorts_url` / `youtube_url` from the response so they can verify it in YouTube Studio.
 
-`error_code` / `error_message` explain failures (quota is retried automatically hours later; rejected metadata is `failed`; a revoked Google authorization shows the account as `requires_reauth` - the user must press `Reconnect` at `/pubmagic`).
+`error_code` / `error_message` explain failures (a limit never fails a publication: it stays `queued`, see above; rejected metadata is `failed`; a revoked Google authorization shows the account as `requires_reauth` - the user must press `Reconnect` at `/pubmagic`).
+
+## YouTube's daily upload limit and the queue
+
+YouTube caps how many **new videos** a channel can upload per day (`uploadLimitExceeded`, a different thing from the API quota). PubMagic handles it itself, so you can create and confirm any number of publications:
+
+- Confirm each publication once. When the channel's limit is active (or is hit during the upload) the video is **saved, set to `queued` and sent automatically** after the limit resets. Do **not** re-send `publish`, recreate the publication, or loop over it; a repeat only risks a duplicate.
+- The response (publish with `confirm: true`, the preview without it, and `GET /publications/:id`) says so: `status: "queued"`, `queue_reason: "upload_limit"` (or `rate_limit` for a short throttle), **`youtube_send_at`** (ISO 8601, when the video is expected to reach YouTube), `queue_position`, `queued_ahead` and a `message` such as `Upload limit reached for this channel; the video is saved and queued, it will be sent at 2026-11-15T07:10:00Z`. This is a normal answer (HTTP 200), not an error. The preview (no `confirm`) also reports the queue when the limit is active.
+- Show the user `youtube_send_at`. It is an **estimate** (YouTube does not publish the reset time; the default is midnight Pacific Time plus a small margin, and a long queue is spread over several days).
+- `youtube_send_at` is **not** `scheduled_at`: `scheduled_at` is when YouTube makes the already uploaded (private) video public; `youtube_send_at` is when TimeMagic uploads it. A video can have both. While `scheduled_at` is set YouTube keeps the video **private** until that time.
+- The queue order is `scheduled_at` first (earliest first), then confirmation order. Videos go out one at a time; if the limit is hit again, the rest keep waiting for the new time. Queued waiting for the limit does not use up retry attempts.
+- `GET /api/pubmagic/accounts` shows `upload_limited`, `upload_limited_until` and `queued_publications` per channel.
+- A video already queued/uploaded/scheduled on the channel is never queued twice (the usual `duplicates` / `allow_duplicate` rule).
+
+### "Stuck in `uploaded`"
+
+`uploaded` means the video is on YouTube but TimeMagic has not yet seen it processed (and the cover applied). It normally lasts minutes. If the status check or the cover was throttled it can last longer; the background check keeps retrying (every 5 minutes, then hourly for about a week) and a throttled cover no longer blocks the video from reaching `scheduled`/`published`. To nudge one that looks stuck, call `POST /api/pubmagic/publications/:id/publish` with `{"confirm": true}` again: for a publication that already has a YouTube video it only re-runs the status check and the cover, it never uploads again. Do not recreate it. Publications broken by the old limit handling (`failed` with `uploadLimitExceeded` / `retries_exhausted`, or many stuck in `uploaded`) are repaired by the TimeMagic operator with `bin/rails pubmagic:recover`; tell the user instead of trying to rebuild them.
 
 ## Preview image (cover)
 

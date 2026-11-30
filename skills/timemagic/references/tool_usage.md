@@ -28,6 +28,13 @@ their REST equivalent, for readers coming from one side or the other.
 | `get_project` | `GET /api/projects/:uuid` |
 | `create_project` | `POST /api/projects` |
 | `update_project` | `PUT /api/projects/:uuid` |
+| `list_project_members` | `GET /api/projects/:uuid/members` |
+| `invite_project_member` | `POST /api/projects/:uuid/invitations` (owner only; ask the user first, `acknowledged_sharing_consequences: true`) |
+| `resend_project_invitation` | `POST /api/projects/:uuid/invitations/:invitation_uuid/resend` |
+| `revoke_project_invitation` | `DELETE /api/projects/:uuid/invitations/:invitation_uuid` |
+| `remove_project_member` | `DELETE /api/projects/:uuid/members/:member_uuid` |
+| `leave_project` | `DELETE /api/projects/:uuid/membership` |
+| `transfer_project_ownership` | `POST /api/projects/:uuid/ownership_transfer` (ask the user first, `confirm: true`) |
 | `list_payments` | `GET /api/projects/:project_id/payments` (creator/outsource projects) |
 | `get_payment` | `GET /api/payments/:uuid` |
 | `create_payment` | `POST /api/projects/:project_id/payments` |
@@ -39,6 +46,11 @@ their REST equivalent, for readers coming from one side or the other.
 | `create_task` | `POST /api/projects/:project_id/tasks` (optional `ai_context`, `deadline`) |
 | `move_task` | `PUT /api/tasks/:uuid_or_identifier` with `{"task": {"project_uuid": "<uuid or prefix>"}}` (new identifier in the destination project; the old one keeps resolving) |
 | `update_task` | `PUT /api/tasks/:uuid` (`ai_context`: omit = keep, string = replace, empty string = clear; `deadline`: ISO-8601 datetime or bare date = end of day, empty string clears, omit = keep) |
+| `list_project_tags` | `GET /api/projects/:project_id/tags?query=` (see `references/tags.md`) |
+| `create_project_tag` | `POST /api/projects/:project_id/tags` (idempotent) |
+| `rename_project_tag` | `PATCH /api/projects/:project_id/tags/:tag` (owner only) |
+| `delete_project_tag` | `DELETE /api/projects/:project_id/tags/:tag` (owner only) |
+| `set_task_tags` | `POST` (add) / `DELETE` (remove) / `PUT` (replace) `/api/tasks/:task/tags` |
 | `start_tracking` / `start_without_tracking` / `stop_tracking` / `switch_tracking` / `complete_task` | `PUT /api/tasks/:uuid?event=start_tracking` / `start_without_tracking` / `stop_tracking` / `switch_tracking` / `finish` |
 | `get_current_activity` | `GET /api/tasks/tracking` |
 | `list_activities` | `GET /api/activities` |

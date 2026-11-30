@@ -27,7 +27,10 @@
     "Show me everything in my TimeMagic Trash.",
     "Publish this vertical demo video to my YouTube Shorts channel through TimeMagic.",
     "Schedule this video for YouTube Shorts with TimeMagic PubMagic.",
-    "Upload this MP4 to PubMagic and create a private draft."
+    "Upload this MP4 to PubMagic and create a private draft.",
+    "I confirmed about 150 videos for my YouTube channel through PubMagic and YouTube says the upload limit is reached - what happens to the rest and when will they go out?",
+    "Queue this batch of 40 Shorts in TimeMagic PubMagic; if the daily upload limit runs out, keep them queued and tell me when each will be sent.",
+    "Some of my PubMagic publications are stuck in uploaded and the cover failed - nudge them without re-uploading."
   ],
   "negative": [
     "Explain ActiveRecord callbacks.",

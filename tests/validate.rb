@@ -178,10 +178,13 @@ end
 # 10. PubMagic: the restricted feature and its safety rules stay documented
 pubmagic_text = ROOT.join('skills/timemagic/references/pubmagic.md').read
 {
-  'SKILL.md' => [skill_text, ['## PubMagic', 'explicitly approves', 'browser-only', 'references/pubmagic.md']],
+  'SKILL.md' => [skill_text, ['## PubMagic', 'explicitly approves', 'browser-only', 'references/pubmagic.md',
+                         'youtube_send_at']],
   'references/pubmagic.md' => [pubmagic_text, ['restricted feature', 'Never publish without the user', 'confirm', 'allow_duplicate',
                                                'made_for_kids', 'contains_synthetic_media', 'private', '404', 'integer',
-                                               'Never answer the declarations yourself']],
+                                               'Never answer the declarations yourself',
+                                               "YouTube's daily upload limit", 'youtube_send_at', 'queue_reason',
+                                               'queue_position', 'scheduled_at', 'Stuck in `uploaded`', 'pubmagic:recover']],
   'references/tool_usage.md' => [tool_usage_text, %w[list_pubmagic_accounts create_pubmagic_media_asset
                                                      create_pubmagic_publication request_pubmagic_publication]]
 }.each do |file, (text, needles)|
