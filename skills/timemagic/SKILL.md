@@ -1,6 +1,6 @@
 ---
 name: timemagic
-description: Interact with the TimeMagic API — a personal time-tracking and productivity app with projects, tasks (including each task's AI Agent Context for coding agents), activities, goals, time entries, estimations, reports, project payments (creator/outsource), feature requests, the Trash of deleted items (read, restore, or recreate deleted tasks), and PubMagic (publish or schedule a video to YouTube Shorts, for allowed users only). Use when the user asks to view/create/update TimeMagic projects, tasks, activities, goals, or time entries, to start/stop time tracking, to check what they tracked, to find, restore or recreate something they deleted, to upload, publish or schedule a video to YouTube Shorts through TimeMagic, or to build/integrate code against the TimeMagic API (https://time-app.purple-magic.com). Not for generic to-do lists or unrelated time-tracking tools.
+description: Interact with the TimeMagic API — a personal time-tracking and productivity app with projects, tasks (including each task's AI Agent Context for coding agents), activities, goals, time entries, estimations, reports, project payments (creator/outsource), feature requests, the Trash of deleted items (read, restore, or recreate deleted tasks). Use when the user asks to view/create/update TimeMagic projects, tasks, activities, goals, or time entries, to start/stop time tracking, to check what they tracked, to find, restore or recreate something they deleted, or to build/integrate code against the TimeMagic API (https://time-app.purple-magic.com). Not for generic to-do lists or unrelated time-tracking tools.
 license: MIT
 ---
 
@@ -101,17 +101,6 @@ Projects can be shared. `GET /api/projects` returns the projects the user **owns
 2. **Never invite someone or transfer ownership on your own.** Joining exposes the whole project (tasks, descriptions, tracked time, reports, estimates, now and later). Tell the user, name the email and project, wait for an explicit yes, then pass `acknowledged_sharing_consequences: true` / `confirm: true`.
 3. In a collaborative project every task has an assignee (`assignee_uuid`); default to the person acting, and only use uuids from `list_project_members`.
 
-## PubMagic: publishing videos to YouTube Shorts
-
-PubMagic uploads a vertical video to the user's connected YouTube channel (`/api/pubmagic/...`, MCP `*_pubmagic_*` tools). It is available **only to users TimeMagic has allowed**; for everyone else it answers `404` / the tools do not exist - say so and stop. Differences from the rest of the API: **integer `id`s**, wrapped responses (`{"publication": {...}}`), flat write bodies. Mandatory rules (details in `references/pubmagic.md`):
-
-1. **Publish only after the user explicitly approves** the exact video, channel, title and visibility. Call publish without `confirm` first to get a preview, show it, and send `confirm: true` only after approval. A repost of a video already on the channel also needs `allow_duplicate: true` and the user's intent.
-2. A video can get an optional **preview image** (cover: PNG/JPEG/GIF up to 2 MB; multipart `thumbnail` over REST, `thumbnail_base64` over MCP). Only use an image the user provided; YouTube applies it after the upload and only for verified channels (`thumbnail_status`). See `references/pubmagic.md`.
-3. **Ask the user** the two required declarations (`made_for_kids`, `contains_synthetic_media`) - never answer them yourself. Visibility defaults to `private`.
-4. **YouTube's daily upload limit is handled by TimeMagic.** Confirm each publication once; if the limit is reached the video is saved, stays `queued` and goes out by itself, and the API returns `status: "queued"`, `queue_reason`, `youtube_send_at` and a `message`. Tell the user `youtube_send_at` (an estimate; it is not `scheduled_at`), do not re-publish or recreate it in a loop, and check a batch with one filtered list instead of polling each id. A video stuck in `uploaded` is nudged by confirming again (re-sync only, no new upload). See `references/pubmagic.md`.
-5. Connecting the YouTube channel is **browser-only** (`/pubmagic`); never ask for Google passwords, client secrets or refresh tokens, and never try to read credentials.
-6. `uploaded` is not published: wait for `published`/`scheduled`, poll sparingly (5 requests/minute) and give the user the video link to verify in YouTube Studio. Never re-upload when the outcome is unknown.
-
 ## Picking a reference file
 
 Load only what you need for the task at hand:
@@ -129,7 +118,6 @@ Load only what you need for the task at hand:
 | `references/estimations-and-reports.md` | Project estimations (roadmap calculation) and reports |
 | `references/feature-requests.md` | Feature request CRUD (description writable, status read-only) |
 | `references/trash.md` | Deleted items: list/read/export/restore endpoints, the read vs. restore vs. recreate rules, recreating a deleted task, failure categories, untrusted-content handling |
-| `references/pubmagic.md` | PubMagic (restricted): connected YouTube accounts, uploading a video, creating/editing a draft, preview-then-confirm publishing, scheduling, statuses, safety rules |
 | `references/errors-and-limits.md` | Full error/status catalog, rate limiting, subscription gate details |
 
 For building an SDK/integration rather than making a few calls, read `references/errors-and-limits.md` plus every resource file you'll wrap, and mirror the "Client Guidance" notes in each.

@@ -24,13 +24,7 @@
     "Export this deleted TimeMagic task for another AI agent.",
     "Recreate this deleted TimeMagic task because it can't be restored.",
     "Find deleted TimeMagic tasks from project Website Redesign.",
-    "Show me everything in my TimeMagic Trash.",
-    "Publish this vertical demo video to my YouTube Shorts channel through TimeMagic.",
-    "Schedule this video for YouTube Shorts with TimeMagic PubMagic.",
-    "Upload this MP4 to PubMagic and create a private draft.",
-    "I confirmed about 150 videos for my YouTube channel through PubMagic and YouTube says the upload limit is reached - what happens to the rest and when will they go out?",
-    "Queue this batch of 40 Shorts in TimeMagic PubMagic; if the daily upload limit runs out, keep them queued and tell me when each will be sent.",
-    "Some of my PubMagic publications are stuck in uploaded and the cover failed - nudge them without re-uploading."
+    "Show me everything in my TimeMagic Trash."
   ],
   "negative": [
     "Explain ActiveRecord callbacks.",
@@ -41,7 +35,6 @@
     "Summarize this PDF for me.",
     "Restore my laptop from a Time Machine backup.",
     "How do I empty the Trash on macOS?",
-    "Upload this file to my Google Drive.",
-    "How do I edit a YouTube video's thumbnail in YouTube Studio?"
+    "Upload this file to my Google Drive."
   ]
 }
