@@ -61,7 +61,8 @@ Every task has a Linear-style readable identifier: its project's project prefix 
 4. **Hidden in the web UI, still available here.** A project's `show_task_identifiers` only controls the web UI; the API and MCP always include identifiers. Don't tell the user identifiers are missing because they are hidden in the app.
 5. **Moving a task** assigns a new number in the destination project: `PUT /api/tasks/:ref` with `{"task": {"project_uuid": "<uuid or prefix>"}}`, or MCP `move_task`. Report the new identifier.
 6. **Prefix changes** are a project update (`identifier_prefix`: 1-32 letters A-Z, unique per user, a retired prefix stays reserved for its project). Confirm before changing one — external references to the text change.
-7. Numeric database `id`s are never exposed; don't invent them.
+7. **Renumbering** a task: `PUT /api/tasks/:ref` `{"task": {"project_sequence_number": 160}}` or MCP `update_task` with `project_sequence_number` changes only the number (`DEV-42` → `DEV-160`). Must be a positive integer free in that project (not used by another task, even a deleted one, nor retired by one) else `422`; the old identifier keeps resolving; later tasks continue after the highest number. Confirm with the user first.
+8. Numeric database `id`s are never exposed; don't invent them.
 
 ## Respect the rate limit when planning work (mandatory)
 
