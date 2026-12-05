@@ -28,6 +28,7 @@ Belong to a project. Drive time tracking via workflow events.
 - `/api/projects/:project_id/tasks` also accepts the project's prefix (`/api/projects/DEV/tasks`) instead of its uuid.
 - **Historical identifiers resolve too**: after the project prefix changes `DEV` → `ENG`, or the task moves to another project, `DEV-42` still returns the same task, whose `identifier` is now the current one (`ENG-42` / `MKT-18`). Aliases are never given to another task.
 - **Move** a task: `PUT /api/tasks/DEV-42` with `{"task": {"project_uuid": "<project uuid or prefix>"}}` → the task gets the next number in the destination project (never a reused one, also when moving back) and the response carries the new `identifier`. Unknown project → `422`.
+- **Renumber** a task: `PUT /api/tasks/DEV-42` with `{"task": {"project_sequence_number": 160}}` (MCP `update_task` with `project_sequence_number`) → `DEV-160`; the prefix is unchanged. The number must be a positive integer free in the project (used by another task, even a deleted one, or retired by one → `422`). The old `DEV-42` still resolves; the project counter moves past the new number, so the next task is `DEV-161`. A blank value keeps the current number.
 - A trashed task keeps its identifier; `POST /api/trash/task/DEV-42/restore` brings it back with the same one.
 - `404` for an identifier that doesn't exist for this account (another user's identifiers are indistinguishable from nonexistent ones).
 
