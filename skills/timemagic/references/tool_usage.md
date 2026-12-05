@@ -15,7 +15,7 @@ Task tools (`get_task`, `update_task`, `move_task`, `delete_task`, tracking tool
 `uuid`, which may also be its readable identifier such as `DEV-42` (current or historical). Every
 task in a result has `identifier`, `project_prefix`, `project_sequence_number`; projects have
 `identifier_prefix` and `show_task_identifiers` (`update_project` can change both). Project
-arguments accept the project uuid or its three-letter prefix.
+arguments accept the project uuid or its project prefix.
 
 The workflow guidance in `references/workflows.md` applies identically either way - it describes
 *what to do*, independent of *how the call is shaped*. The table below maps MCP tool names to

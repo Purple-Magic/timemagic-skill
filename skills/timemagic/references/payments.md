@@ -20,7 +20,7 @@ Money received by a project. Only **`creator`** (Crowdfunding) and **`outsource`
 
 ## Endpoints
 
-- `GET /api/projects/:project_id/payments` - payments of the project (project uuid or three-letter prefix). Subscription required (GET rule).
+- `GET /api/projects/:project_id/payments` - payments of the project (project uuid or project prefix). Subscription required (GET rule).
 - `POST /api/projects/:project_id/payments` → `201`
   - One-time: `{"payment": {"payment_type": "one_time_payment", "amount": 49.5, "amount_currency": "USD", "datetime": "2026-11-01T10:00:00Z", "source": "Patreon"}}`
   - Subscription: `{"payment": {"payment_type": "monthly_subscription", "amount": 10, "amount_currency": "USD", "subscribed_at": "2026-01-01", "source": "Boosty"}}`

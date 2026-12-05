@@ -8,7 +8,7 @@ Belong to a project. Drive time tracking via workflow events.
 |---|---|---|
 | `uuid` | string | |
 | `identifier` | string | canonical readable identifier, e.g. `DEV-42` (current project prefix + number). Always present, even when the project hides identifiers in the web UI |
-| `project_prefix` | string | the project's current three-letter prefix, e.g. `DEV` |
+| `project_prefix` | string | the project's current project prefix, e.g. `DEV` |
 | `project_sequence_number` | integer | the task's number inside its project, e.g. `42` |
 | `name` | string, required | enforced at the model level |
 | `description` | string, nullable | short, human-facing summary of what needs to be done |

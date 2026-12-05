@@ -33,7 +33,7 @@ deletion, member management and ownership) and wait for an explicit "yes".
 
 ## Endpoints
 
-All under `/api/projects/:uuid` (the three-letter prefix also works).
+All under `/api/projects/:uuid` (the project prefix also works).
 
 - `GET members` → `{ project_uuid, role, owner: {uuid, name[, email]}, members: [...][, invitations: [...]] }`.
   `email` and `invitations` only for the owner.
