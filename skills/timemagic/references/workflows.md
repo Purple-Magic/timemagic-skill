@@ -309,3 +309,13 @@ end ("Created 'Buy milk' and started tracking it"), not as two separate narratio
 
 Confirm the concrete result (what was created/changed/started/stopped, with its name) rather than
 a generic "Done!" - the user can't see the UI, so the confirmation is their only feedback.
+
+## Configuration in code written for TimeMagic
+
+When you write or change code in a TimeMagic codebase, do not introduce environment variables for settings or
+feature switches: no `FEATURE_ENABLED`, `FEATURE_BUDGET_USD`, `FEATURE_LIMIT_DAYS` and the like. TimeMagic keeps them
+in an `Anyway::Config` class (`config/configs/<name>_config.rb`, values in `config/<name>.yml` per environment), and
+a feature switch is just a key of that class (`enabled: false` by default). Read it through the config class, never
+through `ENV`. The only thing that may come from the environment is a secret (an API token, a key), and it is passed
+through the deployment secrets, not through a flag-like variable. If a codebase already has such a variable, move it
+into its `Anyway::Config` instead of adding a second one.
