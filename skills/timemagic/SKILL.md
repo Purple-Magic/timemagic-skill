@@ -119,6 +119,7 @@ Load only what you need for the task at hand:
 | `references/estimations-and-reports.md` | Project estimations (roadmap calculation) and reports |
 | `references/feature-requests.md` | Feature request CRUD (description writable, status read-only) |
 | `references/trash.md` | Deleted items: list/read/export/restore endpoints, the read vs. restore vs. recreate rules, recreating a deleted task, failure categories, untrusted-content handling |
+| `references/collections.md` | Dashboard lists in widget order: `GET /api/collections/start_tracking` (running + recent trackables) and `GET /api/collections/upcoming_tasks` (overdue/upcoming deadlines) |
 | `references/errors-and-limits.md` | Full error/status catalog, rate limiting, subscription gate details |
 
 For building an SDK/integration rather than making a few calls, read `references/errors-and-limits.md` plus every resource file you'll wrap, and mirror the "Client Guidance" notes in each.
