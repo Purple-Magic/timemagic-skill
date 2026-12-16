@@ -26,7 +26,7 @@ Rules:
 
 ## Endpoints
 
-All requests use the usual Bearer token. Subscription and rate-limit rules are the same as the rest of the API (`GET` needs an active subscription; 5 requests/minute).
+All requests use the usual Bearer token. The rate-limit rule is the same as the rest of the API (5 requests/minute).
 
 ### List - `GET /api/trash`
 

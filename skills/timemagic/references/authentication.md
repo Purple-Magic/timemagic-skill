@@ -21,9 +21,7 @@ Tokens are plain per-user secrets (32 chars), not JWTs — there's no expiry/ref
 
 ## Access rules
 
-- **GET requests require an active subscription** on the token owner's account. Without one: `402 Payment Required`, `{"info": "Subscription required for GET requests."}`.
-- **POST/PUT/PATCH/DELETE do not require a subscription.**
-- This means a free account can still create/update/delete via the API but can't read back the result through the API — surface this to the user plainly if they hit a 402 on a GET.
+- **No request needs a subscription.** Free-plan accounts can make every `GET` as well as `POST/PUT/PATCH/DELETE`. (Older API versions answered `402` to a free account's `GET`; that no longer happens.)
 
 ## Rate limits
 

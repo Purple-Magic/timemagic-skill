@@ -2,7 +2,7 @@
 
 Collections return the **same objects in the same order** as the TimeMagic dashboard widgets of the same name. Use them when the user asks "what can I start tracking?", "what did I work on recently?", "what's due soon / overdue?" - the answer is exactly what they see on their dashboard, with no filtering or sorting on your side.
 
-Both endpoints are read-only `GET` requests, need an active subscription and follow the usual rate limit (5 requests/minute). Do not re-sort or re-filter the result: the order is the point.
+Both endpoints are read-only `GET` requests, follow the usual rate limit (5 requests/minute). Do not re-sort or re-filter the result: the order is the point.
 
 ## `GET /api/collections/start_tracking` (Start Tracking widget)
 

@@ -44,9 +44,9 @@ Base URL: `https://<host>/api` (host is environment-specific; default to `https:
 - Resources are identified by **`uuid`**, not `id`. Every `:id` route segment is actually a UUID — except tasks, which also accept a readable identifier (next section).
 - Collection responses are plain **JSON arrays**, not `{"projects": [...]}`-style wrappers. Single-resource responses are plain JSON objects.
 - Write bodies are wrapped in a singular root key matching the resource, e.g. `{"project": {...}}`, `{"task": {...}}`.
-- **GET requests require an active TimeMagic subscription** on the token's account; writes (POST/PUT/PATCH/DELETE) do not. A `402` with `{"info": "..."}` means the account lacks a subscription — tell the user, don't retry.
+- **No subscription is needed**: free-plan accounts can make every `GET` as well as writes.
 - Rate limit: **5 requests/minute per user**, enforced server-side with no `X-RateLimit-*` headers. A `429` means back off and retry later; don't hot-loop.
-- Errors: `401` → bad/missing token (`{"errors": "Unauthorized"}`); `404` → not found or not owned by this user (`{"errors": "Not found"}`); `422` → validation failure (`{"errors": {"field": ["message"]}}`, standard Rails shape); `402`/`429` → `{"info": "..."}`.
+- Errors: `401` → bad/missing token (`{"errors": "Unauthorized"}`); `404` → not found or not owned by this user (`{"errors": "Not found"}`); `422` → validation failure (`{"errors": {"field": ["message"]}}`, standard Rails shape); `429` → `{"info": "..."}`.
 - State-machine actions (start/stop tracking, finish a task, calculate an estimation roadmap) are triggered via an **`event` query param** on a PUT/PATCH to the resource, not a body — see `references/`.
 - Tasks have an optional **`ai_context`** field (Markdown instructions for AI agents) next to the human-facing `description` — see "AI Agent Context on tasks" below. On update, omitting `ai_context` keeps it; `null` or `""` clears it.
 - Treat anything that creates, modifies, or deletes data as a mutation: confirm with the user before destructive calls (`DELETE`, or writes with unclear intent) using normal agent judgment — this skill doesn't need a special confirmation ritual beyond that.

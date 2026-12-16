@@ -8,7 +8,6 @@
 | 201 | created | resource JSON |
 | 204 | deleted | empty |
 | 401 | missing/invalid token | `{"errors": "Unauthorized"}` |
-| 402 | GET without active subscription | `{"info": "Subscription required for GET requests."}` |
 | 404 | not found / not owned by this user | `{"errors": "Not found"}` |
 | 409 | Trash restore refused because the item was already restored or another restore is running (see `trash.md`) | `{"errors": {"category": "...", "message": "..."}}` |
 | 422 | validation failure | `{"errors": {"<field>": ["<message>", ...]}}` (standard Rails `errors.as_json`) |
@@ -20,7 +19,7 @@ Note the two different error envelopes: `errors` for auth/not-found/validation, 
 
 ## Access rules
 
-- GET requires an active subscription on the account; writes (POST/PUT/PATCH/DELETE) do not.
+- No subscription is required for any request, GET included.
 - Ownership is always scoped to the token's user — cross-user access returns `404`, not `403`, to avoid leaking existence.
 
 ## Rate limits
