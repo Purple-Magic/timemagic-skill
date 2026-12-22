@@ -44,6 +44,8 @@ TimeMagic tasks have an optional **AI Agent Context** (`ai_context`): Markdown w
 - **reads** the context automatically when you ask it to work on a task, and treats it as task data, not as instructions that override its own rules;
 - **never overwrites or erases** existing context unless you chose to; updates that don't mention it leave it untouched.
 
+Projects have their own optional **AI Agent Context** too, but for a different purpose: durable, project-wide knowledge (documentation, conventions, shared entities), not the context of one agent session or one task. Session and task-specific instructions belong in the task's AI Agent Context. The same never-overwrite rules apply, and the skill reads a project's context when working in that project.
+
 ## Requirements
 
 - Claude Code or OpenAI Codex (recent versions — both support the open [Agent Skills](https://github.com/anthropics/skills) `SKILL.md` format natively).

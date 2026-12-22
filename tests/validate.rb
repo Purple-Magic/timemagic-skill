@@ -140,7 +140,8 @@ tool_usage_text = ROOT.join('skills/timemagic/references/tool_usage.md').read
                                                  'Would you like to add AI Agent Context', 'batch-level',
                                                  'Never silently overwrite or erase existing context']],
   'references/tasks.md' => [tasks_text, ['`ai_context`', 'omitted key = preserved', '"ai_context": null']],
-  'references/tool_usage.md' => [tool_usage_text, ['has_ai_context', 'ai_context']]
+  'references/tool_usage.md' => [tool_usage_text, ['has_ai_context', 'ai_context']],
+  'SKILL.md (projects)' => [skill_text, ['AI Agent Context on projects', 'not the context of one agent session or one task']]
 }.each do |file, (text, needles)|
   needles.each do |needle|
     errors << "#{file} must mention #{needle.inspect} (AI Agent Context workflow)" unless text.include?(needle)

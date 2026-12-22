@@ -9,6 +9,7 @@ Top-level container for tasks, estimations, and reports; can also own goals.
 | `uuid` | string | identifier |
 | `name` | string | not enforced required at the model level despite docs implying it — send it anyway |
 | `description` | string, nullable | |
+| `ai_context` | string, nullable | optional Markdown for AI agents about the project as a whole: documentation, conventions, shared entities. **Not** for the context of one agent session or one task (use the task's `ai_context`). Up to 200,000 characters, line breaks kept. Omitted key on update = preserved; string = replaced wholesale; `null` or `""` = cleared. Owner-only to write. Over MCP only `get_project` returns it in full; `list_projects`/`search_projects` return `has_ai_context` |
 | `project_type` | string | one of `tech_startup`, `creator`, `salary`, `other`, `outsource` (default `other`) |
 | `rate_cents` | integer, nullable | |
 | `rate_currency` | string, nullable | e.g. `"USD"` |

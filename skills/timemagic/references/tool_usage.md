@@ -23,11 +23,11 @@ their REST equivalent, for readers coming from one side or the other.
 
 | MCP tool | REST equivalent |
 |---|---|
-| `list_projects` | `GET /api/projects` |
+| `list_projects` | `GET /api/projects` (over MCP only `has_ai_context`, not the text) |
 | `search_projects` | `GET /api/projects` + client-side name filter |
-| `get_project` | `GET /api/projects/:uuid` |
-| `create_project` | `POST /api/projects` |
-| `update_project` | `PUT /api/projects/:uuid` |
+| `get_project` | `GET /api/projects/:uuid` (returns the full project `ai_context`: project-wide docs for agents, not session/task context) |
+| `create_project` | `POST /api/projects` (optional `ai_context`) |
+| `update_project` | `PUT /api/projects/:uuid` (`ai_context`: omit = keep, string = replace, empty string = clear) |
 | `list_project_members` | `GET /api/projects/:uuid/members` |
 | `invite_project_member` | `POST /api/projects/:uuid/invitations` (owner only; ask the user first, `acknowledged_sharing_consequences: true`) |
 | `resend_project_invitation` | `POST /api/projects/:uuid/invitations/:invitation_uuid/resend` |
